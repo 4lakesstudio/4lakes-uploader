@@ -5,48 +5,48 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>4 Lakes Uploader — Batch Upload AI Art &amp; 4K Stock Media</title>
   <style>
-    :root { --bg: #eef4fa; --card: #ffffff; --primary: #1868CE; --dark: #1c2838; --muted: #5a6c82; --border: #d4e1f0; }
+    :root { --bg: #eef4fa; --card: #fff; --primary: #1868CE; --dark: #1c2838; --muted: #5a6c82; --border: #d4e1f0; }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--dark); line-height: 1.6; }
-    .wrap { max-width: 1020px; margin: 0 auto; padding: 0 20px; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--dark); line-height: 1.5; }
+    .wrap { max-width: 1000px; margin: 0 auto; padding: 0 20px; }
     header { background: var(--card); border-bottom: 1px solid var(--border); padding: 14px 0; }
     .nav { display: flex; justify-content: space-between; align-items: center; }
     .logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.2rem; color: var(--primary); text-decoration: none; }
-    .nav a.link { margin-left: 18px; text-decoration: none; color: var(--muted); font-weight: 600; font-size: 0.95rem; }
-    .hero { text-align: center; padding: 56px 20px 36px; }
-    .pill { display: inline-block; background: #dcebfa; color: var(--primary); font-weight: 700; font-size: 0.85rem; padding: 5px 14px; border-radius: 99px; margin-bottom: 14px; }
-    h1 { font-size: 2.3rem; line-height: 1.2; max-width: 740px; margin: 0 auto 14px; }
-    .sub { font-size: 1.1rem; color: var(--muted); max-width: 640px; margin: 0 auto 26px; }
-    .btns { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; }
-    .btn { padding: 13px 24px; border-radius: 8px; font-weight: 700; text-decoration: none; font-size: 0.98rem; }
-    .btn-blue { background: var(--primary); color: #fff; }
-    .btn-white { background: var(--card); color: var(--primary); border: 2px solid var(--primary); }
-    .note { max-width: 660px; margin: 0 auto; background: #fffbeb; border: 1px solid #f59e0b; color: #78350f; padding: 11px 15px; border-radius: 8px; font-size: 0.86rem; text-align: left; }
-    section { padding: 44px 0; }
-    h2 { text-align: center; font-size: 1.75rem; margin-bottom: 26px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 18px; }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 22px; }
-    .card h3 { color: var(--primary); margin-bottom: 8px; font-size: 1.1rem; }
+    .nav a.link { margin-left: 16px; text-decoration: none; color: var(--muted); font-weight: 600; font-size: 0.94rem; }
+    .hero { text-align: center; padding: 50px 20px 30px; }
+    .pill { display: inline-block; background: #dcebfa; color: var(--primary); font-weight: 700; font-size: 0.84rem; padding: 5px 14px; border-radius: 99px; margin-bottom: 14px; }
+    h1 { font-size: 2.2rem; line-height: 1.2; max-width: 720px; margin: 0 auto 14px; }
+    .sub { color: var(--muted); max-width: 620px; margin: 0 auto 24px; font-size: 1.06rem; }
+    .btn { display: inline-block; padding: 12px 22px; border-radius: 8px; font-weight: 700; text-decoration: none; margin: 4px; background: var(--primary); color: #fff; }
+    .btn-alt { background: var(--card); color: var(--primary); border: 2px solid var(--primary); }
+    .note { max-width: 640px; margin: 16px auto 0; background: #fffbeb; border: 1px solid #f59e0b; color: #78350f; padding: 10px 14px; border-radius: 8px; font-size: 0.85rem; text-align: left; }
+    .tags { max-width: 780px; margin: 22px auto 0; }
+    .tag { display: inline-block; background: var(--card); border: 1px solid var(--border); padding: 5px 10px; border-radius: 6px; margin: 3px; font-size: 0.84rem; font-weight: 600; }
+    section { padding: 40px 0; }
+    h2 { text-align: center; margin-bottom: 24px; font-size: 1.7rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 20px; }
+    .card h3 { color: var(--primary); margin-bottom: 8px; }
     .card p { color: var(--muted); font-size: 0.94rem; }
-    .price { font-size: 2rem; font-weight: 800; margin: 10px 0; }
-    .price span { font-size: 0.9rem; font-weight: 500; color: var(--muted); }
-    ul { list-style: none; margin: 14px 0 20px; color: var(--muted); font-size: 0.92rem; }
-    li { padding: 5px 0; border-bottom: 1px solid #f0f4f8; }
-    li::before { content: "✓ "; color: #0f9d58; font-weight: 800; }
-    footer { background: var(--card); border-top: 1px solid var(--border); padding: 28px 0; text-align: center; color: var(--muted); font-size: 0.88rem; }
-    footer a { color: var(--primary); text-decoration: none; margin: 0 8px; font-weight: 600; }
+    .price { font-size: 1.9rem; font-weight: 800; margin: 8px 0; }
+    .price span { font-size: 0.88rem; font-weight: 500; color: var(--muted); }
+    footer { background: var(--card); border-top: 1px solid var(--border); padding: 24px 0; text-align: center; color: var(--muted); font-size: 0.88rem; }
+    footer a { color: var(--primary); text-decoration: none; margin: 0 8px; font-weight: 600; cursor: pointer; }
+    .modal { display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.65); padding: 20px; overflow-y: auto; z-index: 99; }
+    .modal-body { max-width: 680px; margin: 30px auto; background: #fff; border-radius: 10px; padding: 24px; text-align: left; }
+    .modal-body h3 { color: var(--primary); margin: 16px 0 6px; font-size: 1.05rem; }
+    .modal-body p { color: var(--muted); font-size: 0.9rem; margin-bottom: 8px; }
   </style>
 </head>
 <body>
 <header>
   <div class="wrap nav">
     <a class="logo" href="#">
-      <svg width="28" height="28" viewBox="0 0 512 512"><rect x="24" y="24" width="464" height="464" rx="112" fill="#1868CE"/><path d="M256 108 L184 180 H232 V244 H280 V180 H328 Z" fill="#FFF"/><path d="M104 282 Q180 254 256 282 T408 282" fill="none" stroke="#FFF" stroke-width="26" stroke-linecap="round"/><path d="M104 334 Q180 306 256 334 T408 334" fill="none" stroke="#CBE3FF" stroke-width="26" stroke-linecap="round"/><path d="M128 386 Q192 362 256 386 T384 386" fill="none" stroke="#96C5FF" stroke-width="26" stroke-linecap="round"/></svg>
+      <svg width="26" height="26" viewBox="0 0 512 512"><rect x="24" y="24" width="464" height="464" rx="112" fill="#1868CE"/><path d="M256 108 L184 180 H232 V244 H280 V180 H328 Z" fill="#FFF"/><path d="M104 282 Q180 254 256 282 T408 282" fill="none" stroke="#FFF" stroke-width="26" stroke-linecap="round"/><path d="M104 334 Q180 306 256 334 T408 334" fill="none" stroke="#CBE3FF" stroke-width="26" stroke-linecap="round"/><path d="M128 386 Q192 362 256 386 T384 386" fill="none" stroke="#96C5FF" stroke-width="26" stroke-linecap="round"/></svg>
       4 Lakes Uploader
     </a>
     <div>
       <a class="link" href="#features">Features</a>
-      <a class="link" href="#guides">Guides</a>
       <a class="link" href="#pricing">Pricing</a>
     </div>
   </div>
@@ -54,52 +54,66 @@
 
 <div class="wrap hero">
   <div class="pill">Windows 10 / 11 • Built for AI &amp; 4K Stock Creators</div>
-  <h1>Batch Upload AI Art &amp; 4K Stock Media to 13+ Agencies in Seconds.</h1>
-  <p class="sub">Automatic XMP + IPTC metadata embedding, Adobe 4 MP resolution checks, and AI vs. Camera-Only agency guards. One-time license—zero monthly subscriptions.</p>
-  <div class="btns">
-    <a class="btn btn-blue" href="https://t.me" target="_blank">Join Telegram for v1.0 Release</a>
-    <a class="btn btn-white" href="#pricing">View Pricing Plans</a>
-  </div>
-  <div class="note">
-    <strong>Windows SmartScreen Note:</strong> Because v1.0 is an independent release, Windows may display <em>"Windows protected your PC"</em> on first run. Click <strong>More info → Run anyway</strong> to install.
+  <h1>Batch Upload AI Art &amp; 4K Media to 13+ Stock Sites</h1>
+  <p class="sub">Local Windows uploader with XMP + IPTC embedding, 4 MP checks, and AI vs. Camera-Only guards. One-time license—no subscriptions.</p>
+  <a class="btn" href="https://t.me" target="_blank">Join Telegram for v1.0</a>
+  <a class="btn btn-alt" href="#pricing">Pricing</a>
+  <div class="note"><strong>Windows SmartScreen:</strong> Because v1.0 is an independent release, Windows may display <em>"Windows protected your PC"</em> on first run. Click <strong>More info → Run anyway</strong> to install.</div>
+  <div class="tags">
+    <span class="tag">Adobe Stock</span>
+    <span class="tag">Dreamstime (+/Video)</span>
+    <span class="tag">Vecteezy</span>
+    <span class="tag">123RF</span>
+    <span class="tag">Freepik</span>
+    <span class="tag">Shutterstock (No-AI)</span>
+    <span class="tag">Pond5 (No-AI)</span>
+    <span class="tag">Alamy (No-AI)</span>
+    <span class="tag">Depositphotos (No-AI)</span>
+    <span class="tag">+ Custom FTP/SFTP</span>
   </div>
 </div>
 
 <section id="features" class="wrap">
   <h2>Why Creators Switch to 4 Lakes Uploader</h2>
   <div class="grid">
-    <div class="card"><h3>Zero Subscription Fatigue</h3><p>No per-submission quotas or forced yearly renewals. Start forever free, grab a $4.99 30-day pass, or own Pro Lifetime once.</p></div>
-    <div class="card"><h3>AI &amp; 4 MP Pre-Flight Guards</h3><p>Separates AI-friendly agencies from camera-only sites automatically and flags images under 4.0 MP before Adobe Stock drops them.</p></div>
-    <div class="card"><h3>Multi-Select &amp; Auto-XMP</h3><p>Select dozens of files with Ctrl/Shift, apply titles and 48 keywords in one click, and auto-embed XMP + IPTC plus 123RF &amp; Dreamstime video routing.</p></div>
-  </div>
-</section>
-
-<section id="guides" class="wrap">
-  <h2>YouTube Setup &amp; Workflow Guides</h2>
-  <div class="grid">
-    <div class="card"><h3>1. Quick Setup &amp; SFTP Logins</h3><p>Connect Adobe Stock, Dreamstime, Vecteezy, and 123RF in under 2 minutes with 100% local credential storage.</p></div>
-    <div class="card"><h3>2. Batch Tagging AI &amp; 4K Loops</h3><p>Use multi-select batch apply, avoid the 4 MP rejection trap, and upload 4K .mp4 videos seamlessly.</p></div>
-    <div class="card"><h3>3. Optional CSV &amp; Custom Sites</h3><p>Add custom FTP/SFTP portals and export clean metadata CSVs whenever you need bulk portal imports.</p></div>
+    <div class="card"><h3>Zero Subscription Fatigue</h3><p>Forever-free starter plan, $4.99 30-day pass, or one-time Pro Lifetime license with no forced renewals.</p></div>
+    <div class="card"><h3>AI &amp; 4 MP Pre-Flight Guards</h3><p>Separates AI-friendly agencies from camera-only sites and warns before Adobe Stock drops files under 4.0 MP.</p></div>
+    <div class="card"><h3>Multi-Select &amp; Auto-XMP</h3><p>Ctrl/Shift batch tagging, automatic XMP + IPTC metadata embedding, and 123RF &amp; Dreamstime video folder routing.</p></div>
   </div>
 </section>
 
 <section id="pricing" class="wrap">
   <h2>Simple, Honest Pricing</h2>
   <div class="grid">
-    <div class="card"><h3>Free Starter</h3><div class="price">$0 <span>/ forever</span></div><ul><li>Up to 20 files per batch</li><li>Up to 5 agencies at once</li><li>Full XMP + IPTC metadata</li><li>4 MP &amp; AI Policy Guards</li></ul></div>
-    <div class="card"><h3>30-Day Full Pass</h3><div class="price">$4.99 <span>/ one-time</span></div><ul><li>Unlimited files per batch</li><li>All 13+ agencies + custom sites</li><li>Multi-select batch tagging</li><li>2 Windows PC activations</li></ul></div>
-    <div class="card" style="border:2px solid var(--primary);"><h3>Pro Lifetime</h3><div class="price">$29 <span>/ launch (reg. $39)</span></div><ul><li>Unlimited files forever (v1.x)</li><li>All 13+ agencies + custom sites</li><li>Multi-select &amp; optional CSV</li><li>2 Windows PC activations</li></ul></div>
+    <div class="card"><h3>Free Starter</h3><div class="price">$0 <span>/ forever</span></div><p>Up to 20 files/batch, 5 agencies at once, full XMP/IPTC metadata &amp; 4 MP checks.</p></div>
+    <div class="card"><h3>30-Day Full Pass</h3><div class="price">$4.99 <span>/ one-time</span></div><p>Unlimited files/batch, all 13+ sites, multi-select batch tagging, 2 PCs (non-renewing).</p></div>
+    <div class="card" style="border:2px solid var(--primary);"><h3>Pro Lifetime</h3><div class="price">$29 <span>/ launch (reg. $39)</span></div><p>Unlimited files forever (all v1.x updates), all sites, optional CSV export, 2 PCs.</p></div>
   </div>
 </section>
 
 <footer>
   <div class="wrap">
-    <p style="margin-bottom:8px;">
+    <p>
       <a href="https://t.me" target="_blank">Telegram Support (@fourlakesuploader)</a> •
-      <a href="https://github.com" target="_blank">GitHub</a>
+      <a href="https://youtube.com" target="_blank">YouTube</a> •
+      <a href="https://github.com" target="_blank">GitHub</a> •
+      <a onclick="document.getElementById('m').style.display='block'">Terms, Privacy &amp; 14-Day Refund Policy</a>
     </p>
-    <p>© 2026–2027 4 Lakes Studio. All rights reserved.</p>
+    <p style="margin-top:8px;">© 2026–2027 4 Lakes Studio. All rights reserved.</p>
   </div>
 </footer>
+
+<div id="m" class="modal" onclick="if(event.target===this)this.style.display='none'">
+  <div class="modal-body">
+    <button style="float:right;font-weight:bold;border:none;background:none;font-size:1.3rem;cursor:pointer;" onclick="document.getElementById('m').style.display='none'">×</button>
+    <h2>Legal Policies (Effective Jan 1, 2027)</h2>
+    <h3>1. Terms of Use</h3>
+    <p>4 Lakes Studio grants a personal, non-transferable license for Windows PCs: Free Starter ($0: 20 files/batch, 5 sites), 30-Day Full Pass ($4.99: non-renewing 30-day access, 2 PCs), or Pro Lifetime ($29/$39: v1.x updates, 2 PCs). Users are solely responsible for submitted media, AI-disclosure flags, and third-party agency credentials.</p>
+    <h3>2. Privacy Policy</h3>
+    <p>4 Lakes Uploader runs 100% locally on your Windows PC. Your FTP/SFTP usernames, passwords, and media files remain locally in your user profile and transmit only directly to your chosen agencies. Paid checkout and tax collection are processed by our Merchant of Record, PayPro Global; license activation checks only your key and device count.</p>
+    <h3>3. 14-Day Refund Policy</h3>
+    <p>Users are encouraged to evaluate compatibility using the permanent Free Starter tier before purchasing. Refunds are issued within 14 calendar days of purchase only if a verified technical defect prevents normal use and cannot be resolved by support.</p>
+  </div>
+</div>
 </body>
 </html>
